@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Google Accounts</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d0e12;
+            --card-bg: rgba(30, 32, 40, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #4285f4;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --input-bg: #12131a;
+            --input-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Glare */
+        .glare {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(66, 133, 244, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            filter: blur(40px);
+            z-index: 0;
+        }
+        .glare-left { top: -100px; left: -100px; }
+        .glare-right { bottom: -100px; right: -100px; }
+
+        .container {
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            text-align: center;
+        }
+
+        .google-logo {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .logo-b { color: #4285f4; }
+        .logo-r1 { color: #ea4335; }
+        .logo-y { color: #fbbc05; }
+        .logo-g { color: #34a853; }
+
+        h2 {
+            font-size: 22px;
+            margin: 0 0 8px 0;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .badge-dev {
+            display: inline-block;
+            background: rgba(251, 188, 5, 0.15);
+            color: #fbbc05;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(251, 188, 5, 0.25);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .preset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .preset-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .preset-item:hover {
+            background: rgba(66, 133, 244, 0.1);
+            border-color: rgba(66, 133, 244, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .preset-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin-right: 14px;
+        }
+
+        .preset-info {
+            flex-grow: 1;
+        }
+
+        .preset-name {
+            font-weight: 500;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .preset-email {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .divider span {
+            padding: 0 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.25);
+        }
+
+        .btn-submit {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background: #357ae8;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            display: block;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .btn-cancel:hover {
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glare glare-left"></div>
+    <div class="glare glare-right"></div>
+
+    <div class="container">
+        <div class="card">
+            <!-- Google Colors Brand Logo -->
+            <div class="google-logo">
+                <span class="logo-b">G</span>
+                <span class="logo-r1">o</span>
+                <span class="logo-y">o</span>
+                <span class="logo-b">g</span>
+                <span class="logo-g">l</span>
+                <span class="logo-r1">e</span>
+            </div>
+
+            <h2>Sign in with Google</h2>
+            <div class="subtitle">to continue to LoopMarket</div>
+            
+            <span class="badge-dev"><i class="fa-solid fa-code"></i> Developer Sandbox</span>
+
+            <!-- Preset Mock Accounts -->
+            <div class="preset-list">
+                <div class="preset-item" onclick="selectPreset('warrior@eco.org', 'Eco Warrior')">
+                    <div class="preset-avatar">EW</div>
+                    <div class="preset-info">
+                        <p class="preset-name">Eco Warrior</p>
+                        <p class="preset-email">warrior@eco.org</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                </div>
+                <div class="preset-item" onclick="selectPreset('chef@loop.com', 'Recycle Chef')">
+                    <div class="preset-avatar">RC</div>
+                    <div class="preset-info">
+                        <p class="preset-name">Recycle Chef</p>
+                        <p class="preset-email">chef@loop.com</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                </div>
+                <div class="preset-item" onclick="selectPreset('geek@marketplace.com', 'Tech Enthusiast')">
+                    <div class="preset-avatar">TE</div>
+                    <div class="preset-info">
+                        <p class="preset-name">Tech Enthusiast</p>
+                        <p class="preset-email">geek@marketplace.com</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                </div>
+            </div>
+
+            <div class="divider">
+                <span>or use custom account</span>
+            </div>
+
+            <!-- Custom Form -->
+            <form action="/api/auth/oauth/google/mock/callback" method="GET">
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-right-to-bracket" style="margin-right: 8px;"></i> Sign in and redirect
+                </button>
+            </form>
+
+            <a href="/" class="btn-cancel">Return to LoopMarket</a>
+        </div>
+    </div>
+
+    <script>
+        function selectPreset(email, name) {
+            document.getElementById('email').value = email;
+            document.getElementById('name').value = name;
+            // auto submit
+            setTimeout(() => {
+                document.querySelector('form').submit();
+            }, 150);
+        }
+    </script>
+</body>
+</html>

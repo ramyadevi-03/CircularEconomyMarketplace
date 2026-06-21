@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoopMarket | Circular Economy Marketplace</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Premium Animated Background Glares -->
+    <div class="bg-glare glare-1"></div>
+    <div class="bg-glare glare-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-arrows-spin logo-icon"></i>
+                <span class="logo-text">Loop<span class="accent-text">Market</span></span>
+            </a>
+
+            <!-- Real-time Search Box -->
+            <div class="search-bar-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="global-search" placeholder="Search for reusable items, electronics, clothing...">
+            </div>
+
+            <!-- Navbar Actions -->
+            <nav class="nav-actions">
+                <div id="guest-nav" class="nav-group">
+                    <button class="btn btn-outline" id="nav-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+                    <button class="btn btn-primary" id="nav-register-btn"><i class="fa-solid fa-user-plus"></i> Register</button>
+                </div>
+                <div id="user-nav" class="nav-group hidden">
+                    <button class="btn btn-outline-success" id="nav-create-btn"><i class="fa-solid fa-plus"></i> List Product</button>
+                    <button class="btn btn-outline" id="nav-profile-btn"><i class="fa-solid fa-user-astronaut"></i> <span id="nav-username">Profile</span></button>
+                    <button class="btn btn-icon" id="nav-logout-btn" title="Logout"><i class="fa-solid fa-power-off"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Swappable Wrapper -->
+    <main class="main-content">
+        <!-- Toast Notification system -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- AUTHENTICATION VIEW: LOGIN -->
+        <section id="login-view" class="auth-card hidden animate-fade-in">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Join the loop. Buy, sell, or donate reusable goods.</p>
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-identity">Email or Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="text" id="login-identity" placeholder="Enter your email or username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Login to Account</button>
+            </form>
+            <div class="oauth-divider">
+                <span>or</span>
+            </div>
+            <a href="/api/auth/oauth/google" class="btn btn-oauth btn-google" id="login-google-btn">
+                <i class="fa-brands fa-google oauth-icon"></i> Continue with Google
+            </a>
+            <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-register">Register here</a></p>
+        </section>
+
+        <!-- AUTHENTICATION VIEW: REGISTER -->
+        <section id="register-view" class="auth-card hidden animate-fade-in">
+            <h2>Create Account</h2>
+            <p class="subtitle">Start your circular economy journey today.</p>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="register-username" placeholder="e.g. green_earth" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="register-email" placeholder="e.g. hello@loop.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="register-password" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="register-submit-btn">Register Account</button>
+            </form>
+            <div class="oauth-divider">
+                <span>or</span>
+            </div>
+            <a href="/api/auth/oauth/google" class="btn btn-oauth btn-google" id="register-google-btn">
+                <i class="fa-brands fa-google oauth-icon"></i> Continue with Google
+            </a>
+            <p class="auth-switch">Already registered? <a href="#" id="switch-to-login">Log in here</a></p>
+        </section>
+
+        <!-- MARKETPLACE VIEW -->
+        <section id="marketplace-view" class="marketplace-layout animate-fade-in">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-section">
+                    <label for="filter-category"><i class="fa-solid fa-tags"></i> Category</label>
+                    <select id="filter-category" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books">Books</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Sports">Sports & Outdoors</option>
+                        <option value="Home & Kitchen">Home & Kitchen</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <label for="filter-type"><i class="fa-solid fa-handshake-angle"></i> Deal Type</label>
+                    <select id="filter-type" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="sale">For Sale</option>
+                        <option value="donation">Donation (Free)</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <label for="filter-condition"><i class="fa-solid fa-star-half-stroke"></i> Condition</label>
+                    <select id="filter-condition" class="filter-select">
+                        <option value="">All Conditions</option>
+                        <option value="New">New</option>
+                        <option value="Like New">Like New</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-outline" id="clear-filters-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+
+            <!-- Banner / Pitch -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1>Rethink, Reuse, & <span class="gradient-text">Recycle</span></h1>
+                    <p>Reduce waste by passing along pre-loved goods. List items for sale or claim free donations from your community.</p>
+                </div>
+            </div>
+
+            <!-- Product Grid Header -->
+            <div class="grid-header">
+                <h2>Browse Listings</h2>
+                <div class="listings-count" id="listings-count-text">Showing 0 available items</div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="product-grid" id="product-grid">
+                <!-- Loader Placeholder (swapped with items) -->
+                <div class="grid-loader">
+                    <i class="fa-solid fa-circle-notch fa-spin loader-icon"></i>
+                    <p>Fetching active listings...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="profile-view" class="profile-layout hidden animate-fade-in">
+            <div class="profile-card glass-panel">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="profile-meta">
+                    <h2 id="profile-username">John Doe</h2>
+                    <p class="profile-email" id="profile-email">john@loop.com</p>
+                    <span class="badge badge-primary"><i class="fa-solid fa-award"></i> Eco Contributor</span>
+                </div>
+            </div>
+
+            <!-- Eco-Impact Dashboard Grid -->
+            <div class="eco-dashboard-grid">
+                <div class="eco-metric-card glass-panel">
+                    <div class="metric-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">CO₂ Offset Saved</span>
+                        <h3 id="metric-co2">0.0 kg</h3>
+                    </div>
+                </div>
+                <div class="eco-metric-card glass-panel">
+                    <div class="metric-icon"><i class="fa-solid fa-recycle"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Items Diverted</span>
+                        <h3 id="metric-diverted">0</h3>
+                    </div>
+                </div>
+                <div class="eco-metric-card glass-panel">
+                    <div class="metric-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Impact Score</span>
+                        <h3 id="metric-score">0 pts</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Panel -->
+            <div class="badges-panel glass-panel">
+                <h4><i class="fa-solid fa-medal"></i> Circular Economy Accomplishments</h4>
+                <div class="badges-showcase" id="badges-container">
+                    <!-- Badges injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="tab-btn active" id="tab-listings-btn"><i class="fa-solid fa-list-check"></i> My Listings</button>
+                <button class="tab-btn" id="tab-purchases-btn"><i class="fa-solid fa-cart-shopping"></i> Purchases & Claims</button>
+                <button class="tab-btn" id="tab-donations-btn"><i class="fa-solid fa-heart-circle-check"></i> Impact (Donations Sent)</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="tab-content-container">
+                <!-- Tab: My Listings -->
+                <div id="tab-listings" class="tab-panel animate-fade-in">
+                    <div class="product-grid" id="my-listings-grid">
+                        <p class="empty-message">You haven't listed any items yet.</p>
+                    </div>
+                </div>
+
+                <!-- Tab: Purchases & Claims -->
+                <div id="tab-purchases" class="tab-panel hidden animate-fade-in">
+                    <div class="product-grid" id="my-purchases-grid">
+                        <p class="empty-message">You haven't purchased or claimed any items yet.</p>
+                    </div>
+                </div>
+
+                <!-- Tab: Donations -->
+                <div id="tab-donations" class="tab-panel hidden animate-fade-in">
+                    <div class="product-grid" id="my-donations-grid">
+                        <p class="empty-message">No donation claims tracked yet. Change this by listing items as donations!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CREATE LISTING MODAL -->
+    <div id="create-modal" class="modal-overlay hidden">
+        <div class="modal-card animate-slide-up">
+            <div class="modal-header">
+                <h3>List Reusable Product</h3>
+                <button class="modal-close-icon" id="create-close-btn">&times;</button>
+            </div>
+            <form id="create-product-form">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="create-name">Product Name *</label>
+                        <input type="text" id="create-name" placeholder="e.g. Vintage Leather Jacket" required>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="create-category">Category *</label>
+                        <select id="create-category" required>
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Books">Books</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Sports">Sports & Outdoors</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="create-description">Product Description *</label>
+                    <textarea id="create-description" rows="3" placeholder="Describe the item's key features, dimensions, age, and why it is great for reuse." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-4">
+                        <label for="create-condition">Condition *</label>
+                        <select id="create-condition" required>
+                            <option value="">Select Condition</option>
+                            <option value="New">New (Unopened)</option>
+                            <option value="Like New">Like New (Mint)</option>
+                            <option value="Good">Good (Working fine)</option>
+                            <option value="Fair">Fair (Shows wear)</option>
+                            <option value="Poor">Poor (For parts/refurb)</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="create-type">Listing Type *</label>
+                        <select id="create-type" required>
+                            <option value="sale">For Sale (Charge Price)</option>
+                            <option value="donation">Donation (Free Item)</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="create-price">Price ($) *</label>
+                        <input type="number" id="create-price" step="0.01" min="0" value="0.00" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Image (Optional)</label>
+                    <div class="upload-dropzone" id="upload-zone">
+                        <i class="fa-solid fa-cloud-arrow-up upload-zone-icon"></i>
+                        <p>Drag & drop product image here, or <span class="browse-text">browse</span></p>
+                        <input type="file" id="create-image-file" accept="image/*" class="hidden">
+                    </div>
+                    <div id="upload-preview-container" class="hidden">
+                        <img id="upload-preview" src="" alt="Product Preview">
+                        <button type="button" id="remove-upload-btn" title="Remove image">&times;</button>
+                    </div>
+                    <input type="hidden" id="create-image" value="">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="create-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="create-submit-btn"><i class="fa-solid fa-cloud-arrow-up"></i> List Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="details-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-large animate-slide-up">
+            <div class="modal-header">
+                <h3 id="details-title">Product Details</h3>
+                <button class="modal-close-icon" id="details-close-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="detail-columns">
+                    <!-- Left: Image & Quick Info -->
+                    <div class="detail-left">
+                        <div class="detail-image-container" id="details-image-container">
+                            <!-- Injected image or gradient -->
+                        </div>
+                        <div class="detail-price-tag" id="details-price-badge">$0.00</div>
+                    </div>
+                    
+                    <!-- Right: Specs and Actions -->
+                    <div class="detail-right">
+                        <div class="badges-row">
+                            <span class="badge" id="details-type-badge">Type</span>
+                            <span class="badge" id="details-category-badge">Category</span>
+                            <span class="badge" id="details-condition-badge">Condition</span>
+                        </div>
+                        
+                        <p class="detail-description" id="details-description">
+                            Item description goes here.
+                        </p>
+                        
+                        <div class="detail-owner-card">
+                            <div class="owner-avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="owner-info">
+                                <p class="owner-label">Listed by</p>
+                                <p class="owner-name" id="details-owner-name">John Green</p>
+                                <p class="owner-email" id="details-owner-email">john@green.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-actions" id="details-action-container">
+                            <!-- Dynamically injected claim/purchase buttons based on authorization -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendation Engine Panel (TF-IDF Content similarity) -->
+                <div class="recommendations-section">
+                    <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Similiar Listings You Might Like</h4>
+                    <p class="rec-explanation">Calculated in real-time using content-based TF-IDF text representation & Cosine Similarity.</p>
+                    <div class="recommendations-grid" id="details-recommendations">
+                        <!-- Injected by recommendation engine -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Client Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
